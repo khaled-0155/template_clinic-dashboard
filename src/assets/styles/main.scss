@@ -1,0 +1,1721 @@
+@use "variables" as *;
+
+/* =========================
+  LAYOUT
+========================= */
+
+.app-footer {
+  padding: 12px 16px !important;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.app-layout {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main-layout {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: 24px;
+  padding-bottom: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  // smoother scrolling
+  scroll-behavior: smooth;
+}
+
+/* =========================
+   GLOBAL
+========================= */
+
+[dir="rtl"] {
+  direction: rtl;
+}
+
+body * {
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  height: 100%;
+
+  /* 🔥 smooth GPU animation */
+  transition: all 0.25s ease !important;
+  will-change: width;
+
+  .ant-menu {
+    border-inline-end: none;
+    transition: none !important; // prevent double animation
+  }
+
+  .ant-menu-item,
+  .ant-menu-submenu-title {
+    font-weight: 500;
+  }
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.sidebar-header {
+  height: $header-height;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+
+  img {
+    height: 42px;
+    transition:
+      transform 0.25s ease,
+      opacity 0.2s ease;
+  }
+}
+
+/* =========================
+   MENU CHILD
+========================= */
+
+.menu-child-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+/* dot */
+.menu-child-wrapper .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c0c4cc;
+  margin-right: 8px;
+  transition: all 0.2s ease;
+}
+
+/* label */
+.menu-child-wrapper .label {
+  transition: all 0.2s ease;
+}
+
+/* active */
+.ant-menu-item-selected .dot {
+  background: #1677ff;
+}
+
+.ant-menu-item-selected .label {
+  color: #1677ff;
+  font-weight: 500;
+}
+
+/* =========================
+   COLLAPSED STATE FIXES
+========================= */
+
+.ant-layout-sider-collapsed {
+  .menu-child-wrapper .label {
+    opacity: 0;
+    width: 0;
+  }
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.app-header {
+  height: $header-height;
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-toggle-btn {
+  font-size: 18px;
+}
+
+/* =========================
+   AI BUTTON
+========================= */
+
+.ai-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 0 16px;
+  height: 36px;
+
+  border-radius: 8px;
+  border: none;
+
+  font-weight: 500;
+  color: #fff;
+
+  background: linear-gradient(135deg, #4f46e5, #14b8a6);
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+  }
+}
+
+.ai-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+}
+
+/* =========================
+   HEADER STRUCTURE
+========================= */
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.header-search {
+  width: 280px;
+
+  .ant-input {
+    border-radius: 8px;
+  }
+}
+
+/* =========================
+   ICON BUTTON
+========================= */
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+}
+
+/* =========================
+   LANGUAGE
+========================= */
+
+.lang-btn {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  img {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
+.lang-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  img {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+  }
+}
+
+/* =========================
+   NOTIFICATIONS
+========================= */
+
+.notification-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-title {
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+.notification-message {
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.notification-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.notification-actions {
+  display: flex;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .notification-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .notification-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+.ant-list-item-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.notifications-dropdown {
+  width: 320px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.notification-item {
+  cursor: pointer;
+}
+
+.notification-item .ant-avatar {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+
+  border-radius: 50%;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.notifications-header {
+  font-weight: 600;
+  font-size: 16px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.notifications-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--hover-bg);
+  }
+}
+
+.notification-text {
+  font-size: 14px;
+}
+
+.notification-time {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.notifications-footer {
+  text-align: center;
+  padding: 12px;
+  font-weight: 500;
+  color: $primary-color;
+  cursor: pointer;
+}
+
+/* =========================
+   USER DROPDOWN
+========================= */
+
+.user-dropdown {
+  width: 240px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.user-dropdown-header {
+  padding: 14px 16px;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.user-email {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.user-menu {
+  padding: 4px 0;
+}
+
+.user-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 14px;
+
+  &:hover {
+    background: var(--hover-bg);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1200px) {
+  .header-search {
+    width: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ai-btn {
+    display: none;
+  }
+
+  .app-header {
+    padding: 0 12px;
+  }
+
+  .header-search {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-actions {
+    .icon-btn:nth-child(2),
+    .icon-btn:nth-child(3) {
+      display: none;
+    }
+  }
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.admin-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-card {
+  border-radius: 10px;
+
+  .stat-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .stat-left {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+  }
+
+  .stat-title {
+    font-size: 13px;
+    color: #6c757d;
+    font-weight: 500;
+  }
+
+  .stat-value {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .stat-chart {
+    margin-top: 8px;
+  }
+}
+
+.appointment-requests-card {
+  .appointment-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .appointment-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .appointment-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .appointment-name {
+    font-weight: 600;
+  }
+
+  .appointment-meta {
+    font-size: 12px;
+    color: #777;
+    display: flex;
+    gap: 12px;
+    margin-top: 2px;
+  }
+
+  .appointment-tag {
+    margin-left: auto;
+    margin-right: 16px;
+  }
+
+  .appointment-actions {
+    display: flex;
+    gap: 6px;
+  }
+}
+
+.appointment-statistics-card {
+  .appointment-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .summary-card {
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    transition: 0.2s;
+
+    strong {
+      font-size: 18px;
+      display: block;
+      margin-top: 4px;
+    }
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  .blue {
+    background: #3b7ddd;
+  }
+  .red {
+    background: #ff4d4f;
+  }
+  .yellow {
+    background: #f5a623;
+  }
+  .green {
+    background: #2ecc71;
+  }
+}
+
+.quick-modules {
+  .quick-module-card {
+    text-align: center;
+    border-radius: 10px;
+    padding: 14px 8px;
+  }
+
+  .quick-module-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 10px;
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+  }
+
+  .quick-module-title {
+    font-size: 13px;
+    font-weight: 500;
+  }
+}
+
+.appointments-widget {
+  .appointment-card {
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .appointment-title {
+    font-weight: 600;
+  }
+
+  .appointment-date {
+    font-size: 12px;
+    color: inherit; // 🔥 let theme control it
+    opacity: 0.7;
+    margin-top: 2px;
+  }
+
+  .view-appointments-btn {
+    margin-top: 8px;
+  }
+}
+
+.table-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .name {
+    font-weight: 600;
+  }
+
+  .sub {
+    font-size: 12px;
+    color: #777;
+  }
+}
+
+/* =========================
+   TOP PATIENTS 
+========================= */
+
+.top-patient-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.top-patient-info {
+  flex: 1;
+}
+
+.top-patient-info .name {
+  font-weight: 600;
+}
+
+.top-patient-info .paid {
+  font-size: 12px;
+  color: #777;
+}
+
+/* =========================
+   TRANSACTIONS 
+========================= */
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.transaction-icon {
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.transaction-info {
+  flex: 1;
+}
+
+.transaction-info .title {
+  font-weight: 600;
+}
+
+.transaction-info .invoice {
+  font-size: 12px;
+  color: #777;
+}
+
+/* =========================
+   DOCTOR SCHEDULE  
+========================= */
+
+/* Light (default) */
+.schedule-card {
+  background: #fff;
+  border-radius: 12px;
+
+  .day-column {
+    background: #f9fafb;
+  }
+
+  .slot-card {
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  }
+
+  .title-sub {
+    color: #888;
+  }
+
+  .slot-time {
+    color: #2563eb;
+  }
+}
+
+/* 🌙 DARK MODE */
+.dark {
+  .schedule-card {
+    background: #1f1f1f;
+    border: 1px solid #303030;
+
+    .ant-card-head {
+      border-bottom: 1px solid #303030;
+    }
+
+    .title-main {
+      color: #fff;
+    }
+
+    .title-sub {
+      color: #aaa;
+    }
+
+    .title-icon {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .day-column {
+      background: #141414;
+      border: 1px solid #2a2a2a;
+    }
+
+    .slot-card {
+      background: #1f1f1f;
+      border: 1px solid #2a2a2a;
+      box-shadow: none;
+    }
+
+    .slot-time {
+      color: #60a5fa;
+    }
+
+    .branch-address {
+      color: #aaa;
+    }
+
+    .ant-typography {
+      color: #ddd;
+    }
+
+    .ant-tag {
+      border: none;
+    }
+  }
+}
+
+.doctor-schedule-drawer {
+  .ant-drawer-header {
+    background: #f8fafc;
+  }
+
+  .schedule-list {
+    margin-top: 30px;
+
+    .ant-list-item {
+      background: #fafafa;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      transition: 0.2s;
+
+      &:hover {
+        background: #f0f5ff;
+      }
+    }
+  }
+
+  .ant-btn-primary {
+    height: 42px;
+    font-weight: 500;
+    border-radius: 8px;
+  }
+}
+
+.schedule-item {
+  background: #fafafa;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  transition: 0.2s ease;
+
+  &:hover {
+    background: #f0f5ff;
+  }
+}
+
+.schedule-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.schedule-description {
+  font-size: 13px;
+  margin-top: 6px;
+  line-height: 1.6;
+  color: #555;
+}
+
+.status-active {
+  color: #16a34a;
+  font-weight: 500;
+}
+
+.status-inactive {
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.doctor-schedule-display {
+  .availability-filter {
+    margin-bottom: 20px;
+  }
+
+  .day-column {
+    background: #fafafa;
+    padding: 16px;
+    border-radius: 10px;
+    min-height: 140px;
+    transition: 0.2s ease;
+
+    &:hover {
+      background: #f0f5ff;
+    }
+  }
+
+  .day-title {
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .availability-tag {
+    display: block;
+    margin-bottom: 8px;
+    text-align: center;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #e6f4ff;
+    border: 1px solid #91caff;
+    font-weight: 500;
+  }
+
+  .empty-day {
+    opacity: 0.4;
+    margin-top: 10px;
+  }
+}
+
+.doctor-schedule {
+  .doctor-info-card {
+    margin-bottom: 24px;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .schedule-grid {
+    margin-top: 10px;
+  }
+
+  .day-column {
+    background: #ffffff;
+    border-radius: 12px;
+    min-height: 180px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+
+    .ant-typography {
+      text-align: center;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+  }
+
+  .slot-card {
+    background: #f9fafc;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: 1px solid #f0f0f0;
+
+    .slot-time {
+      font-weight: 600;
+      color: #1677ff;
+    }
+
+    .slot-branch {
+      line-height: 1.3;
+    }
+
+    .ant-tag {
+      width: fit-content;
+    }
+  }
+}
+.card-title.enhanced {
+  display: flex;
+  align-items: center;
+
+  .title-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .title-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(59, 130, 246, 0.1); // soft blue
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3b82f6;
+    font-size: 18px;
+  }
+
+  .title-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .title-main {
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .title-sub {
+    font-size: 12px;
+    color: #888;
+  }
+}
+
+/* RTL support */
+.schedule-card.rtl {
+  .card-title.enhanced {
+    .title-left {
+      flex-direction: row-reverse;
+    }
+
+    .title-text {
+      align-items: flex-end;
+    }
+  }
+}
+
+/* =========================
+   APPOINTMENT STATS  
+========================= */
+.appointment-stats-card {
+  border-radius: 12px;
+
+  .chart-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .stats-legend {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+
+    .legend-item {
+      text-align: center;
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-bottom: 4px;
+      }
+
+      .value {
+        font-weight: 600;
+        margin-top: 4px;
+      }
+    }
+  }
+
+  &.rtl {
+    direction: rtl;
+  }
+}
+
+/* =========================
+   DOCTOR DASHBOARD  
+========================= */
+.doctor-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; // 🔥 main spacing between sections
+
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .dashboard-section {
+    width: 100%;
+  }
+}
+
+/* =========================
+   APPOINTMENT FORM   
+========================= */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.selected-slot {
+  border: 1px solid #1677ff;
+}
+
+/* =========================  
+   DATA TABLE   
+========================= */
+.data-table {
+  .table-toolbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    gap: 12px;
+
+    .left {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .right {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+  }
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .name {
+    font-weight: 600;
+  }
+
+  .sub {
+    font-size: 12px;
+    color: #6b7280;
+  }
+}
+/* =========================
+   DOCTORS PAGE   
+========================= */
+.doctors-page {
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    h2 {
+      margin: 0;
+
+      .count {
+        font-size: 14px;
+        color: #6b7280;
+        margin-left: 8px;
+      }
+    }
+  }
+}
+
+/* =========================
+   USER CARD   
+========================= */
+
+.user-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  position: relative;
+  transition: 0.3s;
+  border: 1px solid #f0f0f0;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  }
+
+  /* HEADER */
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .user-id {
+      font-size: 12px;
+      color: #1890ff;
+      background: #e6f4ff;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .menu-icon {
+      cursor: pointer;
+      font-size: 16px;
+    }
+  }
+
+  /* AVATAR */
+  .avatar-wrapper {
+    margin: 16px 0;
+    position: relative;
+    display: inline-block;
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      border: 2px solid #fff;
+
+      &.active {
+        background: #22c55e;
+      }
+
+      &.inactive {
+        background: #ef4444;
+      }
+    }
+  }
+
+  /* INFO */
+  .user-info {
+    h3 {
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+
+    p {
+      font-size: 13px;
+      color: #6b7280;
+    }
+  }
+
+  /* STATS */
+  .stats {
+    display: flex;
+    justify-content: space-between;
+    margin: 16px 0;
+    border: 1px solid #f0f0f0;
+    border-radius: 10px;
+    overflow: hidden;
+
+    div {
+      flex: 1;
+      padding: 10px;
+
+      span {
+        display: block;
+        font-size: 12px;
+        color: #6b7280;
+      }
+
+      strong {
+        font-size: 14px;
+      }
+
+      &:first-child {
+        border-right: 1px solid #f0f0f0;
+      }
+    }
+  }
+
+  /* CONTACT */
+  .contact {
+    text-align: left;
+    font-size: 13px;
+    color: #374151;
+
+    div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+  }
+}
+
+/* =========================
+   PROFILE HEADER   
+========================= */
+
+.doctor-profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-header {
+  border-radius: 16px;
+
+  &.rtl {
+    direction: rtl;
+  }
+
+  .profile-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .left {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+
+    .avatar {
+      border-radius: 12px;
+    }
+
+    .info {
+      .clinic {
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+    }
+  }
+
+  .right {
+    text-align: right;
+
+    .per {
+      font-size: 14px;
+      color: #6b7280;
+      margin-left: 4px;
+    }
+
+    button {
+      margin-top: 8px;
+      border-radius: 8px;
+    }
+  }
+
+  &.rtl .right {
+    text-align: left;
+  }
+
+  /* 🔥 Responsive */
+  @media (max-width: 768px) {
+    .profile-header-content {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .right {
+      width: 100%;
+    }
+  }
+}
+
+/* =========================
+   DOCTOR FORM PAGE   
+========================= */
+.doctor-form-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; // 🔥 main spacing
+
+  &.rtl {
+    direction: rtl;
+  }
+
+  .form-card {
+    border-radius: 12px;
+  }
+
+  .upload-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+}
+
+/* =========================
+   APPOINTMENT DETAILS   
+========================= */
+.appointment-details-drawer {
+  .ant-drawer-body {
+    background: var(--bg-layout);
+    padding: 20px;
+  }
+
+  .section {
+    background: var(--bg-container);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--card-shadow);
+
+    &.medical {
+      border-inline-start: 4px solid var(--color-primary);
+    }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+
+    h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text-primary);
+    }
+  }
+
+  .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 16px;
+
+    &.patient {
+      background: rgba(22, 119, 255, 0.1);
+      color: var(--color-primary);
+    }
+
+    &.appointment {
+      background: rgba(250, 140, 22, 0.1);
+      color: #fa8c16;
+    }
+
+    &.doctor {
+      background: rgba(82, 196, 26, 0.1);
+      color: #52c41a;
+    }
+
+    &.record {
+      background: rgba(47, 84, 235, 0.1);
+      color: #2f54eb;
+    }
+
+    &.payment {
+      background: rgba(255, 77, 79, 0.1);
+      color: #ff4d4f;
+    }
+
+    &.progress {
+      background: rgba(82, 196, 26, 0.1);
+      color: #52c41a;
+    }
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px dashed var(--border-color);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    span:first-child {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    span:last-child {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+  }
+
+  .medical-block {
+    margin-bottom: 12px;
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    p {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+  }
+
+  .no-record {
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+
+  .ant-tag {
+    font-weight: 500;
+    border-radius: 6px;
+  }
+}
+
+/* =========================
+   STAFF FORM PAGE   
+========================= */
+.staff-form-page {
+  .page-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    h2 {
+      margin: 0;
+    }
+  }
+
+  .ant-card {
+    border-radius: 12px;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+}
+
+/* =========================
+   ROLES FORM PAGE   
+========================= */
+.roles-form-page {
+  .page-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    h2 {
+      margin: 0;
+    }
+  }
+
+  .permissions-grid {
+    margin-top: 16px;
+  }
+
+  .permission-card {
+    border-radius: 10px;
+
+    .ant-card-head {
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+}
+
+/* =========================
+   BILLS PAGE   
+========================= */
+.bills-page {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    h2 {
+      margin: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #888;
+      font-size: 13px;
+    }
+  }
+}
+
+.bills-form-page {
+  .page-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    h2 {
+      margin: 0;
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+}
+
+/* =========================
+   BRANCHES PAGE   
+========================= */
+.branches-page,
+.branches-form-page {
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    h2 {
+      margin: 0;
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+}
+
+/* =========================
+   PROFILE SETTINGS PAGE   
+========================= */
+.profile-settings-page {
+  .profile-upload {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+  }
+
+  .ant-card {
+    border-radius: 12px;
+  }
+}
+
+.auth-page {
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .auth-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 16px;
+    padding: 24px;
+    z-index: 2;
+  }
+
+  .logo-wrapper {
+    text-align: center;
+    margin-bottom: 16px;
+
+    .logo {
+      height: 50px;
+    }
+  }
+
+  .auth-title {
+    text-align: center;
+    margin-bottom: 0;
+  }
+
+  .auth-subtitle {
+    display: block;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .auth-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+  }
+}

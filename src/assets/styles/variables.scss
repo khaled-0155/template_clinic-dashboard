@@ -1,0 +1,116 @@
+/* =========================
+   BRAND COLORS (SASS)
+========================= */
+
+$primary-color: #1677ff;
+$primary-dark: #0958d9;
+$primary-light: #69b1ff;
+
+/* =========================
+   GRADIENT
+========================= */
+
+$primary-gradient: linear-gradient(
+  135deg,
+  $primary-color 0%,
+  #4096ff 50%,
+  $primary-light 100%
+);
+
+/* =========================
+   NEUTRAL COLORS (fallback)
+========================= */
+
+$text-primary: #1f2937;
+$text-secondary: #667085;
+
+$border-color: #e5e7eb;
+$background-light: #f8fafc;
+
+/* =========================
+   LAYOUT
+========================= */
+
+$sidebar-width: 260px;
+$sidebar-collapsed-width: 80px;
+$header-height: 64px;
+
+/* =========================
+   ANT DESIGN TYPOGRAPHY
+========================= */
+
+.ant-menu-item,
+.ant-menu-submenu-title {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* =========================
+   LIGHT THEME
+========================= */
+
+:root {
+  --bg-main: #{$background-light};
+  --bg-card: #ffffff;
+
+  --text-main: #{$text-primary};
+  --text-secondary: #{$text-secondary};
+
+  --border-color: #{$border-color};
+  --hover-bg: #f1f5f9;
+
+  --primary: #{$primary-color};
+}
+
+/* =========================
+   DARK THEME
+========================= */
+
+[data-theme="dark"] {
+  --bg-main: #0f172a;
+  --bg-card: #1e293b;
+
+  --text-main: #e5e7eb;
+  --text-secondary: #94a3b8;
+
+  --border-color: #334155;
+  --hover-bg: #334155;
+
+  --primary: #{$primary-light};
+}
+
+/* =========================
+   GLOBAL BASE
+========================= */
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+/* Fix Ant Design */
+
+.ant-dropdown,
+.ant-dropdown-menu,
+.ant-select-dropdown,
+.ant-picker-dropdown {
+  background: var(--bg-card);
+  border-radius: 8px;
+}
+
+.ant-card-body {
+  padding: 10px 12px 10px 12px !important;
+}
+
+.ant-dropdown {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] .ant-dropdown {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
